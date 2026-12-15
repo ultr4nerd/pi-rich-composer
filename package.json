@@ -1,0 +1,60 @@
+{
+  "name": "pi-rich-composer",
+  "version": "0.1.0",
+  "description": "A better prompt editor for pi: live markdown highlighting, list and code-block editing, and Claude Code-style [Image #N] attachments.",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "editor",
+    "composer",
+    "markdown",
+    "images",
+    "clipboard",
+    "tui"
+  ],
+  "author": "ultr4nerd",
+  "license": "MIT",
+  "homepage": "https://github.com/ultr4nerd/pi-rich-composer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ultr4nerd/pi-rich-composer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ultr4nerd/pi-rich-composer/issues"
+  },
+  "type": "module",
+  "files": [
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ],
+    "image": "https://raw.githubusercontent.com/ultr4nerd/pi-rich-composer/main/docs/screenshot.png"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "screenshot": "node scripts/screenshot.ts > docs/screenshot.svg && rsvg-convert -z 2 docs/screenshot.svg -o docs/screenshot.png"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@anomaly/tear": "^0.3.1",
+    "@earendil-works/pi-ai": "^1.10.0",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@earendil-works/pi-tui": "^1.10.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}
