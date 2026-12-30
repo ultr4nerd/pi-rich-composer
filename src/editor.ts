@@ -21,7 +21,6 @@ const REQUIRED_METHODS = [
   "insertTextAtCursorInternal",
   "pushUndoSnapshot",
   "setCursorCol",
-  "buildVisualLineMap",
   "segment",
   "isShowingAutocomplete",
   "getLines",
@@ -30,8 +29,20 @@ const REQUIRED_METHODS = [
 ] as const;
 const REQUIRED_FIELDS = ["state", "lastWidth", "paddingX", "scrollOffset", "renderedVisibleLineCount"] as const;
 
+type VisualRow = { logicalLine: number; startCol: number; length: number };
+
+/** The wrapped rows of the text: `getVisualLayout` since pi 1.11, `buildVisualLineMap` before. */
+function visualRows(editor: any): VisualRow[] {
+  return typeof editor.getVisualLayout === "function"
+    ? editor.getVisualLayout(editor.lastWidth).rows
+    : editor.buildVisualLineMap(editor.lastWidth);
+}
+
 export function missingInternals(editor: object): string[] {
   const missing: string[] = REQUIRED_METHODS.filter((m) => typeof (editor as any)[m] !== "function");
+  if (typeof (editor as any).getVisualLayout !== "function" && typeof (editor as any).buildVisualLineMap !== "function") {
+    missing.push("getVisualLayout");
+  }
   for (const f of REQUIRED_FIELDS) if (!(f in editor)) missing.push(f);
   const state = (editor as any).state;
   if (!state || !Array.isArray(state.lines) || typeof state.cursorLine !== "number" || typeof state.cursorCol !== "number") {
@@ -336,7 +347,7 @@ export class ComposerEditor extends CustomEditor {
       this.styleCacheKey = text;
     }
     const theme = this.deps.theme();
-    const visual: { logicalLine: number; startCol: number; length: number }[] = ed.buildVisualLineMap(ed.lastWidth);
+    const visual = visualRows(ed);
     const lead = Math.min(ed.paddingX ?? 0, Math.max(0, Math.floor((width - 1) / 2)));
     const count: number = ed.renderedVisibleLineCount ?? 0;
     const offset: number = ed.scrollOffset ?? 0;

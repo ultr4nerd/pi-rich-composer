@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Supports pi 1.11, which replaced the editor's `buildVisualLineMap` with `getVisualLayout`. pi 1.10 still works.
+
 ## 0.1.0
 
 First public release (previously the private `pi-qol` extension).
